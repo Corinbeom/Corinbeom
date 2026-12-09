@@ -1,7 +1,41 @@
-
 ## About
-문제를 먼저 정의하고, 필요한 기술을 빠르게 붙여 끝까지 완성하는 개발자입니다.  
+문제를 먼저 정의하고, 필요한 기술을 빠르게 붙여 끝까지 완성하는 개발자입니다.
 기능들을 한 시스템으로 묶어 사용자 여정을 만들고, 성능과 운영 복잡도를 함께 줄이는 설계를 선호합니다.
+
+## Projects
+
+| 프로젝트 | 한 줄 소개 | 기술 | 링크 |
+| --- | --- | --- | --- |
+| **Read On Me** | 내 서재에서 오늘 읽을 책을 골라 주는 AI 사서 | Spring Boot · FastAPI · pgvector · Expo | [서비스](https://read-on-me-beta.pages.dev) · [코드](https://github.com/Corinbeom/READ-ON-ME) |
+| **KnowYourCode** | 내 저장소·커밋으로 질문을 만들어 코드 이해도를 확인하는 서비스 | Next.js · FastAPI · Redis | [서비스](https://knowyourcode.cloud) · [코드](https://github.com/Corinbeom/Knowyourcode) |
+| **Blue Hour** | 이력서로 면접 질문을 만들고 답변에 피드백을 주는 취업 준비 서비스 | Spring Boot · Next.js · PostgreSQL | [서비스](https://bluehour.my) · [코드](https://github.com/Corinbeom/BlueHour) |
+| **SingSongGame** | 방에 모여 노래를 맞히는 실시간 멀티플레이 게임 (팀) | Spring Boot · STOMP · Next.js | [코드](https://github.com/orgs/DRS-SingSongGame/repositories) |
+| **KorPlace** | 공공데이터 문화행사·관광 정보 통합 조회 서비스 (팀) | Spring Boot · React · MySQL | [코드](https://github.com/orgs/MatsuriSeoul/repositories) |
+
+### Read On Me
+- 공개 베타로 운영 중인 모바일 웹. 웹(Cloudflare Pages)과 API·AI 서버(OCI)를 나눠 배포
+- 추천 요청은 Spring이 작업으로 저장한 뒤 정해진 수만큼만 AI 서버로 넘기고, 앱은 상태를 확인해 결과를 받음
+- 사람이 검수한 추천 코퍼스를 고정 질문 평가를 통과한 묶음만 교체해 반영
+- PR·`main` 푸시마다 테스트 후 이미지 배포, 서버 반영을 확인한 뒤 웹 배포
+
+### KnowYourCode
+- 저장소 모드와 커밋 모드. 커밋 diff를 변경 덩어리별 근거로 나누고, 로직이 바뀐 근거로 질문 생성
+- 생성된 질문의 경로·코드 조각을 원본과 대조하고, 겹치거나 맞지 않으면 다시 생성
+- 비공개 저장소 동의, 비밀값 마스킹, Redis 기반 사용자·IP별 일일 한도
+
+### Blue Hour
+- 이력서 기반 면접 질문, 스피치 면접, 공고 매칭, CS 퀴즈, 지원 현황 관리
+- 헥사고날 구조의 Spring Boot API. AI 공급자를 기능별로 골라 연결
+- 답변 피드백을 트랜잭션 커밋 이후 비동기로 생성하고, 오래 걸린 건은 실패로 정리
+
+### SingSongGame
+- 크래프톤 정글 8기 팀 프로젝트
+- 게임 흐름 조율과 상태 관리를 나누고 판정·점수·라운드 예약을 별도 클래스로 분리
+- 연결이 끊겼을 때 같은 게임 채널로 다시 접속하는 재연결 흐름
+- 세 서비스(Next.js·Spring·FastAPI)를 각각 이미지로 만들어 EC2에 배포하는 워크플로
+
+### KorPlace
+- 서울시·경기도·관광공사 등 기관별로 다른 공공데이터 응답 구조를 표준화해 검색 조건을 하나로 통일
 
 ## Tech
 ### Backend
@@ -9,57 +43,25 @@
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-000000?style=for-the-badge&logo=springboot&logoColor=white)
 ![Spring Security](https://img.shields.io/badge/Spring%20Security-000000?style=for-the-badge&logo=springsecurity&logoColor=white)
 ![JPA](https://img.shields.io/badge/JPA-000000?style=for-the-badge&logo=hibernate&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
-
-### AI / Worker
 ![Python](https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-000000?style=for-the-badge&logo=fastapi&logoColor=white)
-![pgvector](https://img.shields.io/badge/pgvector-000000?style=for-the-badge&logo=postgresql&logoColor=white)
 
 ### Frontend
 ![TypeScript](https://img.shields.io/badge/TypeScript-000000?style=for-the-badge&logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![React Native](https://img.shields.io/badge/React%20Native-000000?style=for-the-badge&logo=react&logoColor=white)
 ![Expo](https://img.shields.io/badge/Expo-000000?style=for-the-badge&logo=expo&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 
-### Database
+### Data
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-000000?style=for-the-badge&logo=postgresql&logoColor=white)
+![pgvector](https://img.shields.io/badge/pgvector-000000?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-000000?style=for-the-badge&logo=mysql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-000000?style=for-the-badge&logo=redis&logoColor=white)
 
 ### Infra
-![Redis](https://img.shields.io/badge/Redis-000000?style=for-the-badge&logo=redis&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-000000?style=for-the-badge&logo=docker&logoColor=white)
-![Docker Compose](https://img.shields.io/badge/Docker%20Compose-000000?style=for-the-badge&logo=docker&logoColor=white)
-
-
-## Featured Projects
-
-### READ-ON-ME
-- AI 기반 도서 추천 중심의 멀티 서비스 독서 플랫폼
-- Expo 앱 / Spring Boot API / FastAPI AI 워커를 역할 기준으로 분리해 결합도 최소화
-- Redis 캐시 TTL, 벡터 검색 파이프라인, SSE 알림으로 사용자 플로우를 끊기지 않게 설계
-- Repo: [Read On Me](https://github.com/Corinbeom/READ-ON-ME "Read On Me로 이동합니다")
-
-### SingSongGame
-- 실시간 멀티플레이 음악/퀴즈 게임
-- STOMP 기반 WebSocket + Redis Pub/Sub로 이벤트 흐름을 분리해 상태 동기화 정합성 확보
-- 룸 단위 진행 흐름이 꼬이지 않게 이벤트 순서와 상태 업데이트 경계를 설계
-- Repo: [SingSongGame](https://github.com/orgs/DRS-SingSongGame/repositories "SingSongGame으로 이동합니다")
-
-### KorPlace
-- 서울시/경기도/관광공사 등 공공데이터 문화행사·관광 정보를 한곳에서 조회하는 통합 서비스
-- 기관별 응답 구조 차이를 표준화해 프론트 예외 처리를 줄이고 검색 조건을 단일화
-- 동적 조건 조회와 호출 최적화로 평균 응답 속도 개선 경험
-- Repo: [KorPlace](https://github.com/orgs/MatsuriSeoul/repositories "KorPlace로 이동합니다")
-
-## Highlights
-- E2E 재현 가능한 로컬 개발 환경 구성: docker-compose 기반으로 앱–서버–워커 연동 검증
-- 캐시/검색/실시간 알림 등 사용자 경험에 직접 영향을 주는 구간을 우선순위로 최적화
-- 기능 추가보다 경계 설계와 예외 케이스 정리가 전체 품질을 결정한다고 믿습니다
-
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-000000?style=for-the-badge&logo=githubactions&logoColor=white)
 
 ## Links
-Blog: [Velog](https://velog.io/@corinbeom/posts "Velog로 이동합니다")
-
-## Contact
-✉️ Email : eun4005@gmail.com
+- Blog: [Velog](https://velog.io/@corinbeom/posts)
+- Email: eun4005@gmail.com
