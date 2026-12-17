@@ -4,6 +4,8 @@
 
 ## Projects
 
+지금 운영 중인 서비스는 **Read On Me**, **KnowYourCode**, **Blue Hour** 세 개입니다. 표의 서비스 링크에서 바로 써 볼 수 있습니다.
+
 | 프로젝트 | 한 줄 소개 | 기술 | 링크 |
 | --- | --- | --- | --- |
 | **Read On Me** | 내 서재에서 오늘 읽을 책을 골라 주는 AI 사서 | Spring Boot · FastAPI · pgvector · Expo | [서비스](https://read-on-me-beta.pages.dev) · [코드](https://github.com/Corinbeom/READ-ON-ME) |
@@ -13,7 +15,7 @@
 | **KorPlace** | 공공데이터 문화행사·관광 정보 통합 조회 서비스 (팀) | Spring Boot · React · MySQL | [코드](https://github.com/orgs/MatsuriSeoul/repositories) |
 
 ### Read On Me
-- 공개 베타로 운영 중인 모바일 웹. 웹(Cloudflare Pages)과 API·AI 서버(OCI)를 나눠 배포
+- 공개 베타 모바일 웹. 웹(Cloudflare Pages)과 API·AI 서버(OCI)를 나눠 배포
 - 추천 요청은 Spring이 작업으로 저장한 뒤 정해진 수만큼만 AI 서버로 넘기고, 앱은 상태를 확인해 결과를 받음
 - 사람이 검수한 추천 코퍼스를 고정 질문 평가를 통과한 묶음만 교체해 반영
 - PR·`main` 푸시마다 테스트 후 이미지 배포, 서버 반영을 확인한 뒤 웹 배포
